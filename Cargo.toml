@@ -1,0 +1,18 @@
+[package]
+name = "city-generator"
+version = "0.1.0"
+edition = "2021"
+default-run = "city-generator"
+
+[dependencies]
+glam = { version = "0.27", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+macroquad = { version = "0.4", default-features = false }
+
+# Optimise even in dev builds: generation is number-crunching heavy.
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+debug = false
